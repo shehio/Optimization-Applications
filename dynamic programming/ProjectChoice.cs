@@ -4,7 +4,7 @@
     // Over the next 3 years you anticipate finding one opportunity per month and seek to build a portfolio of between 14 and 16 investments with the highest expected return. 
     // As you screen the opportunities, you estimate an anticipated return level.
     // Of course, there is no telling whether the opportunities will actually provide the anticipated return, but you do your best to evaluate them nonetheless. 
-    // The anticipated return levels and the probabilities that each month’s project will be assessed at that level are shown in the table below.
+    // The anticipated return levels and the probabilities that each month's project will be assessed at that level are shown in the table below.
     // 
     // Anticipated Return Level                 Probability
     //         20%                                  15% 
@@ -197,7 +197,7 @@
                     var futurePayoff1 = SetState(dp, stage + 1, state + 1, probabilities, payoffs, newPayoffSoFar, -1);
                     var futurePayoff2 = SetState(dp, stage + 1, state, probabilities, payoffs, payoffSoFar, -1);
 
-                    if (futurePayoff1 > ß)
+                    if (futurePayoff1 > futurePayoff2)
                     {
                         Console.WriteLine("TAKE IT");
                     }
