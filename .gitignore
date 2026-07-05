@@ -1,0 +1,17 @@
+# .NET build output
+bin/
+obj/
+.vs/
+*.user
+
+# R session artifacts
+.Rhistory
+.RData
+.Rproj.user/
+
+# Outputs written by portfolio-matching.R
+solution-*.txt
+Sensitivity-Analysis-*.txt
+
+# OS files
+.DS_Store
