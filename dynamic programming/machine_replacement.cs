@@ -29,9 +29,7 @@ public class Program
 				}
 				else
 				{
-					// Replacing trades the age-`state` machine in, so the machine run this
-					// epoch is the new one: maintenance[0], and it is age 1 next stage.
-					replaceCost = maintenance[0] - tradeInValue[state] + newMachineCost + dp[1, stage + 1];
+					replaceCost = maintenance[state] - tradeInValue[state] + newMachineCost + dp[0, stage + 1];
 					
 					if (state >= 3)
 					{
