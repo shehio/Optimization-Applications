@@ -32,7 +32,12 @@ solveMIP = function(mat, rlower, rupper, clower, cupper, obj, types, fname1, fna
   loadMatrixGLPK(lp, nonzero, sparseMatrix$row, sparseMatrix$col, sparseMatrix$value)
   
   # solve LP problem using Simplex Method for relaxation
-  solveSimplexGLPK(lp)
+  simplexCode = solveSimplexGLPK(lp)
+  if (simplexCode != 0 || getSolStatGLPK(lp) != GLP_OPT)
+  {
+    warning("Skipping this model, the LP relaxation has no optimal solution: ", return_codeGLPK(simplexCode), ", ", status_codeGLPK(getSolStatGLPK(lp)))
+    return()
+  }
   print(getObjValGLPK(lp))
   
     if (onlySimplex)
@@ -48,11 +53,15 @@ solveMIP = function(mat, rlower, rupper, clower, cupper, obj, types, fname1, fna
     }
   
   # solve it again as a mixed integer program
-  solveMIPGLPK(lp)
+  mipCode = solveMIPGLPK(lp)
   
   # get results of solution, if solve status 5 = optimal solution found
-  getSolStatGLPK(lp)
-  status_codeGLPK(getSolStatGLPK(lp))
+  print(status_codeGLPK(mipStatusGLPK(lp)))
+  if (mipCode != 0 || mipStatusGLPK(lp) != GLP_OPT)
+  {
+    warning("Skipping this model, the MIP has no optimal solution: ", return_codeGLPK(mipCode), ", ", status_codeGLPK(mipStatusGLPK(lp)))
+    return()
+  }
   
   # objective function value
   print(mipObjValGLPK(lp))

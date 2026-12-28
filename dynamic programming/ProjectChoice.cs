@@ -59,7 +59,7 @@
             // Also can be translated to failing to hiring x number of
             // secretaries. The way I perceive this problem is that it's
             // the secretary problem repeated many times.
-            for (var i = 1; i < MinimumNumberOfProjects; i++)
+            for (var i = 0; i < MinimumNumberOfProjects; i++)
             {
                 ModifyDPMap(dp, Stages, i, -1, -1, -(MinimumNumberOfProjects - i) * 0.04);
             }
